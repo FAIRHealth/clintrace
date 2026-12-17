@@ -4,6 +4,8 @@
 
 Zhiwen You<sup>1</sup> · Austin C. Rezigh, MD<sup>2</sup> · Zihui Yun<sup>3</sup> · Alec B. Rezigh, MD<sup>4</sup> · Saman Nematollahi, MD<sup>5</sup> · Yue Guo, MBBS, PhD<sup>1</sup>
 
+**Contact** · Yue Guo, MBBS, PhD · [yueg@illinois.edu](mailto:yueg@illinois.edu)
+
 1. School of Information Sciences, University of Illinois Urbana-Champaign
 2. Medicine Institute, Allegheny Health Network, Drexel University College of Medicine
 3. Independent Researcher
@@ -15,10 +17,6 @@ Zhiwen You<sup>1</sup> · Austin C. Rezigh, MD<sup>2</sup> · Zihui Yun<sup>3</s
 ClinTRACE evaluates how language models revise their clinical reasoning as new evidence arrives. It compares model responses with physician reasoning recorded at each stage of a case. The leaderboard reports aggregate results for 11 models across five tasks and 15 metrics.
 
 This repository hosts the paper and website. The underlying datasets and model rollouts are excluded.
-
-## Contact
-
-Yue Guo, MBBS, PhD · [yueg@illinois.edu](mailto:yueg@illinois.edu)
 
 ## Citation
 
