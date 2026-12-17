@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClinTRACE Dataset</title>
+  <meta name="description" content="ClinTRACE dataset: 1,464 VMR cases and 184 protected RLR cases with time-aligned expert reasoning trajectories.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem("clintrace-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="ClinTRACE home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13h4l2.5-6 4 11 3-8 1.5 3H22"/></svg></span>
+      ClinTRACE
+    </a>
+    <div class="nav-links">
+      <a class="hide-xs" href="index.html">Home</a>
+      <a href="dataset.html" aria-current="page">Dataset</a>
+      <a href="leaderboard.html">Leaderboard</a>
+      <a class="hide-sm" data-link="codeUrl" href="#">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section style="padding-top:48px">
+    <div class="container">
+      <p class="eyebrow">Dataset</p>
+      <h2>Two sources, one schema</h2>
+      <p class="lede">VMR: public Virtual Morning Report sessions with multiple physician discussants. RLR: a subscription-only series in which two expert physicians reason through each case — held out for protected evaluation.</p>
+      <div class="stats">
+        <div class="stat"><div class="num">1,464</div><div class="lbl">VMR cases</div></div>
+        <div class="stat"><div class="num">7,874</div><div class="lbl">VMR timesteps</div></div>
+        <div class="stat"><div class="num">84,044</div><div class="lbl">VMR reasoning steps</div></div>
+        <div class="stat"><div class="num">184</div><div class="lbl">RLR cases</div></div>
+        <div class="stat"><div class="num">96.6%</div><div class="lbl">physician-audited accuracy</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:8px">
+    <div class="container">
+      <div class="section-head">
+        <h2>VMR at a glance</h2>
+      </div>
+      <figure class="card figure on-white" style="margin:0">
+        <img src="assets/img/vmr_data_stats.png" alt="VMR composition: per-case statistics, demographics, body systems, reasoning step types, evidence types, and requested action types." width="1060" height="660" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <h2>Summary statistics</h2>
+        <p class="lede">VMR is split by case (1,249 / 84 / 131). Mean ± SD per case; tokens use <code>tiktoken o200k_base</code>.</p>
+      </div>
+      <div class="card table-wrap">
+        <table>
+          <thead><tr><th>Statistic</th><th class="num">Train</th><th class="num">Validation</th><th class="num">Test</th><th class="num">VMR overall</th><th class="num">RLR</th></tr></thead>
+          <tbody>
+            <tr class="group"><td colspan="6">Dataset size</td></tr>
+            <tr><td>Cases</td><td class="num">1,249</td><td class="num">84</td><td class="num">131</td><td class="num">1,464</td><td class="num">184</td></tr>
+            <tr><td>Reasoning trajectory timesteps</td><td class="num">6,643</td><td class="num">464</td><td class="num">767</td><td class="num">7,874</td><td class="num">1,103</td></tr>
+            <tr><td>Diagnostic reasoning steps</td><td class="num">71,701</td><td class="num">4,822</td><td class="num">7,521</td><td class="num">84,044</td><td class="num">8,888</td></tr>
+            <tr class="group"><td colspan="6">Per-case statistics</td></tr>
+            <tr><td>Timesteps</td><td class="num">5.3 ± 1.6</td><td class="num">5.5 ± 1.3</td><td class="num">5.9 ± 1.6</td><td class="num">5.4 ± 1.5</td><td class="num">6.0 ± 2.1</td></tr>
+            <tr><td>Diagnostic reasoning steps</td><td class="num">57.4 ± 16.1</td><td class="num">57.4 ± 15.8</td><td class="num">57.4 ± 16.1</td><td class="num">57.4 ± 15.9</td><td class="num">48.3 ± 12.0</td></tr>
+            <tr><td>Observed evidence items</td><td class="num">104.6 ± 41.9</td><td class="num">106.6 ± 47.0</td><td class="num">105.8 ± 37.7</td><td class="num">104.7 ± 41.4</td><td class="num">69.1 ± 32.4</td></tr>
+            <tr><td>Evidence–hypothesis relations</td><td class="num">43.8 ± 15.4</td><td class="num">45.0 ± 15.8</td><td class="num">44.6 ± 16.4</td><td class="num">44.0 ± 15.5</td><td class="num">22.6 ± 8.5</td></tr>
+            <tr><td>Requested action items</td><td class="num">15.6 ± 7.8</td><td class="num">16.4 ± 7.2</td><td class="num">16.6 ± 8.0</td><td class="num">15.8 ± 7.7</td><td class="num">13.8 ± 5.2</td></tr>
+            <tr><td>Mentioned hypotheses per case</td><td class="num">44.9 ± 21.7</td><td class="num">47.6 ± 20.9</td><td class="num">46.1 ± 20.1</td><td class="num">45.3 ± 21.5</td><td class="num">40.2 ± 16.6</td></tr>
+            <tr class="group"><td colspan="6">Token length</td></tr>
+            <tr><td>Case presentation / timestep</td><td class="num">158.1 ± 106.9</td><td class="num">160.9 ± 110.4</td><td class="num">155.5 ± 105.7</td><td class="num">165.2 ± 107.2</td><td class="num">111.9 ± 79.4</td></tr>
+            <tr><td>Case presentation / case</td><td class="num">887.9 ± 377.9</td><td class="num">890.9 ± 367.2</td><td class="num">890.2 ± 336.3</td><td class="num">888.5 ± 372.9</td><td class="num">670.7 ± 313.2</td></tr>
+            <tr><td>Diagnostic reasoning / step</td><td class="num">33.3 ± 13.0</td><td class="num">33.9 ± 13.7</td><td class="num">33.7 ± 13.4</td><td class="num">33.4 ± 13.1</td><td class="num">34.4 ± 13.3</td></tr>
+            <tr><td>Diagnostic reasoning / timestep</td><td class="num">359.0 ± 166.4</td><td class="num">353.2 ± 175.5</td><td class="num">331.0 ± 169.5</td><td class="num">356.3 ± 167.8</td><td class="num">277.0 ± 161.6</td></tr>
+            <tr><td>Diagnostic reasoning / case</td><td class="num">1911.4 ± 542.8</td><td class="num">1946.9 ± 471.1</td><td class="num">1935.2 ± 552.2</td><td class="num">1916.5 ± 535.9</td><td class="num">1660.3 ± 426.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+        <div><h2>Label distributions</h2>
+          <p class="lede">Actions, evidence, relations, reasoning step types, and reasoning attributes.</p></div>
+        <div class="tabs small" role="tablist" id="dist-tabs">
+          <button class="tab" role="tab" aria-selected="true" data-src="assets/img/vmr_label_distributions.png" data-alt="VMR label distributions by split">VMR (by split)</button>
+          <button class="tab" role="tab" aria-selected="false" data-src="assets/img/rlr_label_distributions.png" data-alt="RLR label distributions">RLR</button>
+        </div>
+      </div>
+      <figure class="card figure on-white" style="margin:0">
+        <img id="dist-img" src="assets/img/vmr_label_distributions.png" alt="VMR label distributions by split" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <h2>Schema</h2>
+        <p class="lede">One JSON file per case; one record per timestep.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th>Field</th><th>Content</th></tr></thead>
+            <tbody>
+              <tr class="group"><td colspan="2">Case</td></tr>
+              <tr><td><code>case_id</code></td><td>Case identifier</td></tr>
+              <tr><td><code>gold_diagnosis</code></td><td>Reference final diagnosis</td></tr>
+              <tr><td><code>reasoning_trajectory</code></td><td>Ordered records <i>t</i><sub>1</sub> … <i>t</i><sub>n</sub></td></tr>
+              <tr class="group"><td colspan="2">Timestep</td></tr>
+              <tr><td><code>case_presentation</code></td><td>Information revealed at this step</td></tr>
+              <tr><td><code>observed_evidence</code></td><td>Evidence spans: id, text, type</td></tr>
+              <tr><td><code>reasoning_steps</code></td><td>Statement, step type, attributes, hypothesis updates</td></tr>
+              <tr><td><code>evidence_hypothesis_relations</code></td><td>Evidence ids → hypothesis, relation, justification</td></tr>
+              <tr><td><code>requested_actions</code></td><td>Action, type, purpose</td></tr>
+              <tr><td><code>cumulative_active_hypotheses</code></td><td>Differential still active</td></tr>
+              <tr><td><code>case_include_final_dx</code></td><td>Whether the final diagnosis is revealed</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="label-groups" style="grid-template-columns:1fr">
+          <div class="card label-group"><h3>Evidence type <span class="muted">one per item</span></h3>
+            <span class="chip">demographic</span><span class="chip">patient_history</span><span class="chip">family_history</span><span class="chip">clinical_symptom</span><span class="chip">physical_evaluation</span><span class="chip">laboratory_testing</span><span class="chip">pharmacologic_therapy</span><span class="chip">diagnostic_testing</span><span class="chip">imaging</span><span class="chip">other</span></div>
+          <div class="card label-group"><h3>Reasoning step type <span class="muted">one per step</span></h3>
+            <span class="chip">problem_representation</span><span class="chip">hypothesis_generation</span><span class="chip">hypothesis_evaluation</span><span class="chip">interpretation_of_test</span><span class="chip">diagnostic_confirmation</span><span class="chip">action_planning</span><span class="chip">prior_knowledge</span><span class="chip">other</span></div>
+          <div class="card label-group"><h3>Reasoning attributes <span class="muted">one or more per step</span></h3>
+            <span class="chip">history_extraction</span><span class="chip">history_inquiry</span><span class="chip">physical_exam_interpretation</span><span class="chip">lab_results_analysis</span><span class="chip">imaging_interpretation</span><span class="chip">risk_factor_identification</span><span class="chip">fast_pattern_recognition</span><span class="chip">slow_pattern_recognition</span><span class="chip">diagnostic_foothold</span><span class="chip">hypothesis_revision</span><span class="chip">parallel_hypothesis_tracking</span><span class="chip">uncertainty_articulation</span><span class="chip">test_selection</span><span class="chip">treatment_plan</span><span class="chip">other</span></div>
+          <div class="card label-group"><h3>Relation · Action type</h3>
+            <span class="chip">supporting</span><span class="chip">weakened</span><span class="chip">refuting</span><span class="chip">neutral</span>
+            <span class="muted small">·</span>
+            <span class="chip">clinical_history</span><span class="chip">laboratory_testing</span><span class="chip">electrocardiogram</span><span class="chip">imaging</span><span class="chip">physical_exam</span><span class="chip">other</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head"><h2>Access</h2></div>
+      <div class="grid-2">
+        <div class="card access">
+          <h3>VMR · restricted</h3>
+          <p>1,464 cases with training, validation, and test splits. Case files are not distributed here.</p>
+        </div>
+        <div class="card access">
+          <h3>RLR · protected</h3>
+          <p>184 subscription-only cases, never released. Used only for contamination-aware evaluation on the leaderboard.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <span>ClinTRACE · For research on clinical reasoning; not for clinical decision-making.</span>
+    <span>Source cases from The Clinical Problem Solvers (CPSolvers), used with permission.</span>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=5"></script>
+<script>
+  (function () {
+    var tabs = document.querySelectorAll("#dist-tabs .tab"), img = document.getElementById("dist-img");
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        tabs.forEach(function (t) { t.setAttribute("aria-selected", String(t === tab)); });
+        img.src = tab.dataset.src; img.alt = tab.dataset.alt;
+      });
+    });
+  })();
+</script>
+</body>
+</html>

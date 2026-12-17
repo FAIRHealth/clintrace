@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClinTRACE Leaderboard</title>
+  <meta name="description" content="ClinTRACE leaderboard on the protected RLR cases: 11 LLMs across five clinical reasoning tasks, cumulative-context prompting, pooled over timesteps.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem("clintrace-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="ClinTRACE home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13h4l2.5-6 4 11 3-8 1.5 3H22"/></svg></span>
+      ClinTRACE
+    </a>
+    <div class="nav-links">
+      <a class="hide-xs" href="index.html">Home</a>
+      <a href="dataset.html">Dataset</a>
+      <a href="leaderboard.html" aria-current="page">Leaderboard</a>
+      <a class="hide-sm" data-link="codeUrl" href="#">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section style="padding-top:48px">
+    <div class="container">
+      <p class="eyebrow">Leaderboard</p>
+      <h2>Clinical reasoning as evidence accumulates</h2>
+      <div class="lb-meta">
+        <span class="pill">Data <b>RLR · 184 protected cases</b></span>
+        <span class="pill">Setting <b>Cumulative-context prompting</b></span>
+        <span class="pill">Scores <b>Pooled over all timesteps</b></span>
+        <span class="pill">Judge <b>GPT-5.6 Luna</b></span>
+      </div>
+
+      <div class="lb" data-leaderboard>
+        <div class="controls">
+          <div class="tabs" data-views aria-label="Leaderboard view"></div>
+          <div class="filters" aria-label="Model type">
+            <button class="filter" type="button" data-type="proprietary" aria-pressed="true"><span class="dot proprietary"></span>Proprietary</button>
+            <button class="filter" type="button" data-type="open" aria-pressed="true"><span class="dot open"></span>Open-source</button>
+            <button class="filter" type="button" data-type="medical" aria-pressed="true"><span class="dot medical"></span>Medical</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="lb-title" data-title></div>
+          <div class="table-wrap" style="margin-top:8px"></div>
+          <div class="lb-notes" data-notes></div>
+        </div>
+      </div>
+
+      <div class="grid-2 mt-24">
+        <div class="card access">
+          <h3>Submit a model</h3>
+          <p>Run the <a data-link="codeUrl" href="#">evaluation code</a> on the public VMR test split first. RLR cases are never released; protected evaluation instructions will be posted here.</p>
+        </div>
+        <div class="card access">
+          <h3>Reproduce these numbers</h3>
+          <p>Cumulative-context prompting → <code>scripts/evaluate.py</code>, which reports exactly the 15 metrics shown here. Click any column header to sort.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <span>ClinTRACE · For research on clinical reasoning; not for clinical decision-making.</span>
+    <span>Source cases from The Clinical Problem Solvers (CPSolvers), used with permission.</span>
+  </div>
+</footer>
+
+<script src="assets/data/leaderboard.js?v=5"></script>
+<script src="assets/js/main.js?v=5"></script>
+<script src="assets/js/leaderboard.js?v=5"></script>
+</body>
+</html>
