@@ -357,3 +357,14 @@ footer .container { display: flex; justify-content: space-between; gap: 16px; fl
   .institutions a, .institutions a:nth-child(4) { grid-column: auto; }
   .institutions a:last-child { grid-column: 1 / -1; }
 }
+
+.hero .venue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.venue a { padding: 5px 8px; background: white; border-radius: 6px; }
+.venue img { display: block; }
