@@ -1,5 +1,29 @@
-# ClinTRACE
+# ClinTRACE: Benchmarking Clinical Reasoning as Evidence Accumulates
 
-[Project website](https://fairhealth.github.io/clintrace/) · [Interactive leaderboard](https://fairhealth.github.io/clintrace/leaderboard.html)
+**Accepted at ICLR 2027** · [Paper (PDF)](paper/ClinTRACE.pdf) · [Project website](https://fairhealth.github.io/clintrace/) · [Interactive leaderboard](https://fairhealth.github.io/clintrace/leaderboard.html)
 
-This repository contains the static website and aggregate model scores for ClinTRACE. Clinical case files and individual trajectories are excluded.
+Zhiwen You<sup>1</sup> · Austin C. Rezigh, MD<sup>2</sup> · Zihui Yun<sup>3</sup> · Alec B. Rezigh, MD<sup>4</sup> · Saman Nematollahi, MD<sup>5</sup> · Yue Guo, MBBS, PhD<sup>1</sup>
+
+1. School of Information Sciences, University of Illinois Urbana-Champaign
+2. Medicine Institute, Allegheny Health Network, Drexel University College of Medicine
+3. Independent Researcher
+4. Department of Medicine, Baylor College of Medicine
+5. Division of Infectious Diseases, Department of Medicine, University of Arizona College of Medicine
+
+## Benchmark
+
+ClinTRACE evaluates how language models revise their clinical reasoning as new evidence arrives. It compares model responses with physician reasoning recorded at each stage of a case. The leaderboard reports aggregate results for 11 models across five tasks and 15 metrics.
+
+This repository hosts the paper and website. The underlying datasets and model rollouts are excluded.
+
+## Citation
+
+```bibtex
+@inproceedings{you2027clintrace,
+  title     = {{ClinTRACE}: Benchmarking Clinical Reasoning as Evidence Accumulates},
+  author    = {You, Zhiwen and Rezigh, Austin C. and Yun, Zihui and
+               Rezigh, Alec B. and Nematollahi, Saman and Guo, Yue},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027}
+}
+```

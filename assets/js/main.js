@@ -1,7 +1,6 @@
 /* Site-wide behaviour: links, visitor statistics, theme toggle, copy buttons. */
 
 const SITE = {
-  paperUrl: "",                                   // e.g. "https://openreview.net/forum?id=..."
   codeUrl: "https://github.com/FAIRHealth/clintrace",
   goatcounterCode: "clintrace",
 };
