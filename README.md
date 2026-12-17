@@ -16,6 +16,10 @@ ClinTRACE evaluates how language models revise their clinical reasoning as new e
 
 This repository hosts the paper and website. The underlying datasets and model rollouts are excluded.
 
+## Contact
+
+Yue Guo, MBBS, PhD · [yueg@illinois.edu](mailto:yueg@illinois.edu)
+
 ## Citation
 
 ```bibtex
