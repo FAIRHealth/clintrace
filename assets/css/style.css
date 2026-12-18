@@ -368,3 +368,23 @@ footer .container { display: flex; justify-content: space-between; gap: 16px; fl
 }
 .venue a { padding: 5px 8px; background: white; border-radius: 6px; }
 .venue img { display: block; }
+
+/* Keep model names visible while comparing metric columns. */
+.lb tr > :nth-child(2) {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+.lb .ci { white-space: nowrap; }
+.lb-meta [data-split][aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+@media (max-width: 640px) {
+  .lb th, .lb td { padding: 9px 6px; }
+  .lb .model { min-width: 112px; width: 112px; font-size: 13px; white-space: normal; }
+  .lb .org, .lb .model img, .lb .bar { display: none; }
+  .lb td.rank { width: 28px; }
+  .lb .lb-title { flex-wrap: wrap; }
+  .lb .lb-notes dl { grid-template-columns: 1fr; }
+  .lb .lb-notes dd { margin-bottom: 6px; }
+}

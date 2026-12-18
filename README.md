@@ -14,7 +14,7 @@ Zhiwen You<sup>1</sup> · Austin C. Rezigh, MD<sup>2</sup> · Zihui Yun<sup>3</s
 
 ## Benchmark
 
-ClinTRACE evaluates how language models revise their clinical reasoning as new evidence arrives. It compares model responses with physician reasoning recorded at each stage of a case. The leaderboard reports aggregate results for 11 models across five tasks and 15 metrics.
+ClinTRACE evaluates how language models revise their clinical reasoning as new evidence arrives. It compares model responses with physician reasoning recorded at each stage of a case. The leaderboard reports aggregate results for 11 models across five tasks and 19 metrics on the VMR test split (131 cases, Table 3) and protected RLR set (184 cases, Table 14).
 
 This repository hosts the paper and website. The underlying datasets and model rollouts are excluded.
 
