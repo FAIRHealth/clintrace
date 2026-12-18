@@ -342,6 +342,8 @@ footer .container { display: flex; justify-content: space-between; gap: 16px; fl
 }
 .credits img { display: block; max-width: 100%; height: auto; margin: auto; }
 .credits a { display: block; }
+.case-source a { display: flex; align-items: center; gap: 12px; color: #183555; font-size: 14px; font-weight: 600; line-height: 1.35; }
+.case-source span { max-width: 175px; text-align: left; }
 .case-source { border-left: 1px solid #dae0e9; padding-left: 24px; }
 @media (max-width: 820px) {
   .credits { grid-template-columns: 1fr; gap: 14px; }
@@ -349,6 +351,7 @@ footer .container { display: flex; justify-content: space-between; gap: 16px; fl
   .institutions a { grid-column: span 2; }
   .institutions a:nth-child(4) { grid-column: 2 / span 2; }
   .case-source { border: 0; border-top: 1px solid #dae0e9; padding: 12px 0 0; display: flex; justify-content: center; align-items: center; gap: 18px; }
+  .case-source { flex-wrap: wrap; }
   .case-source p { margin: 0; }
   .case-source img { width: 60px; }
 }
@@ -387,4 +390,10 @@ footer .container { display: flex; justify-content: space-between; gap: 16px; fl
   .lb .lb-title { flex-wrap: wrap; }
   .lb .lb-notes dl { grid-template-columns: 1fr; }
   .lb .lb-notes dd { margin-bottom: 6px; }
+}
+
+@media (max-width: 375px) {
+  .nav .container { gap: 4px; }
+  .nav .brand { font-size: 14px; gap: 4px; }
+  .nav-links a { padding: 6px 3px; font-size: 12px; }
 }
