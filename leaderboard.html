@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ClinTRACE Leaderboard</title>
-  <meta name="description" content="ClinTRACE leaderboard on VMR and protected RLR cases: 11 LLMs across five clinical reasoning tasks, cumulative-context prompting, pooled over timesteps.">
+  <meta name="description" content="ClinTRACE leaderboard on the protected RLR cases: 11 LLMs across five clinical reasoning tasks, cumulative-context prompting, pooled over timesteps.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <script>try{var t=localStorage.getItem("clintrace-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="assets/css/style.css?v=19">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
 </head>
 <body>
 
@@ -34,14 +34,10 @@
     <div class="container">
       <p class="eyebrow">Leaderboard</p>
       <h2>Clinical reasoning as evidence accumulates</h2>
-      <div class="lb-meta" role="group" aria-label="Evaluation dataset">
-        <button class="filter" data-split="VMR" aria-pressed="true">VMR · 131 test cases</button>
-        <button class="filter" data-split="RLR" aria-pressed="false">RLR · 184 protected cases</button>
-      </div>
       <div class="lb-meta">
-
+        <span class="pill">Data <b>RLR · 184 protected cases</b></span>
         <span class="pill">Setting <b>Cumulative-context prompting</b></span>
-        <span class="pill">Scores <b>All evaluated timesteps</b></span>
+        <span class="pill">Scores <b>Pooled over all timesteps</b></span>
         <span class="pill">Judge <b>GPT-5.6 Luna</b></span>
       </div>
 
@@ -61,7 +57,16 @@
         </div>
       </div>
 
-      <p class="muted small mt-16">Select a task to see individual metrics. Click a numeric heading to sort. See <a href="paper/ClinTRACE.pdf#page=6">evaluation methods</a> and the separate final-timestep analyses for <a href="paper/ClinTRACE.pdf#page=9">VMR</a> and <a href="paper/ClinTRACE.pdf#page=23">RLR</a>.</p>
+      <div class="grid-2 mt-24">
+        <div class="card access">
+          <h3>Submit a model</h3>
+          <p>Run the <a data-link="codeUrl" href="#">evaluation code</a> on the public VMR test split first. RLR cases are never released; protected evaluation instructions will be posted here.</p>
+        </div>
+        <div class="card access">
+          <h3>Reproduce these numbers</h3>
+          <p>Cumulative-context prompting → <code>scripts/evaluate.py</code>, which reports exactly the 15 metrics shown here. Click any column header to sort.</p>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -74,8 +79,25 @@
   </div>
 </footer>
 
-<script src="assets/data/leaderboard.js?v=19"></script>
-<script src="assets/js/main.js?v=5"></script>
-<script src="assets/js/leaderboard.js?v=19"></script>
+<script src="assets/data/leaderboard.js?v=5"></script>
+<script src="assets/js/main.js?v=7"></script>
+<script src="assets/js/leaderboard.js?v=5"></script>
+<!-- Default Statcounter code for ClinTRACE
+https://fairhealth.github.io/clintrace/ -->
+<script type="text/javascript">
+var sc_project=13382261;
+var sc_invisible=1;
+var sc_security="c721962e";
+</script>
+<script type="text/javascript"
+src="https://www.statcounter.com/counter/counter.js"
+async></script>
+<noscript><div class="statcounter"><a title="Web Analytics
+Made Easy - Statcounter" href="https://statcounter.com/"
+target="_blank"><img class="statcounter"
+src="https://c.statcounter.com/13382261/0/c721962e/1/"
+alt="Web Analytics Made Easy - Statcounter"
+referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
 </body>
 </html>
