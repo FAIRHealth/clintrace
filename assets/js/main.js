@@ -1,27 +1,13 @@
-/* Site-wide behaviour: links, visitor statistics, theme toggle, copy buttons. */
+/* Site-wide behaviour: links, theme toggle, copy buttons. */
 
 const SITE = {
   codeUrl: "https://github.com/FAIRHealth/clintrace",
-  goatcounterCode: "clintrace",
 };
 
 (function () {
-  // Visitor statistics -------------------------------------------------------
+  // Visitor statistics are handled by the Statcounter snippet in each HTML page.
+  // Kept as a no-op so existing click/tab tracking calls don't break.
   window.clintraceTrack = function () {};
-  if (/^[a-z0-9-]+$/i.test(SITE.goatcounterCode)) {
-    const counter = document.createElement("script");
-    counter.async = true;
-    counter.src = "https://gc.zgo.at/count.js";
-    counter.dataset.goatcounter = `https://${SITE.goatcounterCode}.goatcounter.com/count`;
-    document.head.appendChild(counter);
-    // Named events, e.g. which leaderboard tab or outbound link was used.
-    window.clintraceTrack = (name) => {
-      if (window.goatcounter && window.goatcounter.count) {
-        window.goatcounter.count({ path: name, title: name, event: true });
-      }
-    };
-    document.querySelectorAll("[data-analytics-note]").forEach((el) => { el.hidden = false; });
-  }
 
   // Links ------------------------------------------------------------------
   document.querySelectorAll("[data-link]").forEach((el) => {
