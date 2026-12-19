@@ -21,11 +21,13 @@ This repository hosts the paper and website. The underlying datasets and model r
 ## Citation
 
 ```bibtex
-@inproceedings{you2027clintrace,
-  title     = {{ClinTRACE}: Benchmarking Clinical Reasoning as Evidence Accumulates},
-  author    = {You, Zhiwen and Rezigh, Austin C. and Yun, Zihui and
-               Rezigh, Alec B. and Nematollahi, Saman and Guo, Yue},
-  booktitle = {International Conference on Learning Representations},
-  year      = {2027}
+@misc{you2026clintracebenchmarkingclinicalreasoning,
+      title={ClinTRACE: Benchmarking Clinical Reasoning as Evidence Accumulates}, 
+      author={Zhiwen You and Austin C. Rezigh and Zihui Yun and Alec B. Rezigh and Saman Nematollahi and Yue Guo},
+      year={2026},
+      eprint={2612.29148},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2612.29148}, 
 }
 ```
