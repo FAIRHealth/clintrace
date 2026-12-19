@@ -40,7 +40,7 @@
         <div class="stat"><div class="num">7,874</div><div class="lbl">VMR timesteps</div></div>
         <div class="stat"><div class="num">84,044</div><div class="lbl">VMR reasoning steps</div></div>
         <div class="stat"><div class="num">184</div><div class="lbl">RLR cases</div></div>
-        <div class="stat"><div class="num">96.6%</div><div class="lbl">extraction accuracy · 42 single-annotated cases</div></div>
+        <div class="stat"><div class="num">96.6%</div><div class="lbl">physician-audited accuracy</div></div>
       </div>
     </div>
   </section>
@@ -60,7 +60,7 @@
     <div class="container">
       <div class="section-head">
         <h2>Summary statistics</h2>
-        <p class="lede">VMR is split by case (1,249 / 84 / 131). <a href="paper/ClinTRACE.pdf#page=17">Table 7</a> reports counts and means ± SD. Token counts use <code>tiktoken o200k_base</code>.</p>
+        <p class="lede">VMR is split by case (1,249 / 84 / 131). Mean ± SD per case; tokens use <code>tiktoken o200k_base</code>.</p>
       </div>
       <div class="card table-wrap">
         <table>
@@ -152,7 +152,7 @@
       <div class="section-head"><h2>Access</h2></div>
       <div class="grid-2">
         <div class="card access">
-          <h3>VMR · by request</h3>
+          <h3>VMR · restricted</h3>
           <p>1,464 cases with training, validation, and test splits. Case files are not distributed here.</p>
         </div>
         <div class="card access">
@@ -172,7 +172,7 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=5"></script>
+<script src="assets/js/main.js?v=7"></script>
 <script>
   (function () {
     var tabs = document.querySelectorAll("#dist-tabs .tab"), img = document.getElementById("dist-img");
@@ -184,5 +184,22 @@
     });
   })();
 </script>
+<!-- Default Statcounter code for ClinTRACE
+https://fairhealth.github.io/clintrace/ -->
+<script type="text/javascript">
+var sc_project=13382261;
+var sc_invisible=1;
+var sc_security="c721962e";
+</script>
+<script type="text/javascript"
+src="https://www.statcounter.com/counter/counter.js"
+async></script>
+<noscript><div class="statcounter"><a title="Web Analytics
+Made Easy - Statcounter" href="https://statcounter.com/"
+target="_blank"><img class="statcounter"
+src="https://c.statcounter.com/13382261/0/c721962e/1/"
+alt="Web Analytics Made Easy - Statcounter"
+referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
 </body>
 </html>
