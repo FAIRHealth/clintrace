@@ -54,6 +54,13 @@ window.CLINTRACE_LEADERBOARD = {
      "llj": true
     },
     {
+     "key": "reasoning_trace_precision",
+     "name": "Reasoning trace precision",
+     "short": "RTP",
+     "desc": "Share of model reasoning statements that match expert reasoning statements (LLM judge).",
+     "llj": true
+    },
+    {
      "key": "reasoning_quality_recall",
      "name": "Reasoning comprehensiveness",
      "short": "RC",
@@ -82,6 +89,13 @@ window.CLINTRACE_LEADERBOARD = {
      "short": "Action recall",
      "desc": "Share of expert-requested actions covered by the model (LLM judge).",
      "llj": true
+    },
+    {
+     "key": "action_judge_precision",
+     "name": "Action precision",
+     "short": "Action precision",
+     "desc": "Share of model-proposed actions that match expert-requested actions (LLM judge).",
+     "llj": true
     }
    ]
   },
@@ -95,15 +109,29 @@ window.CLINTRACE_LEADERBOARD = {
     {
      "key": "active_hypothesis_add_llm_judge_recall",
      "name": "Added hypothesis recall",
-     "short": "Added",
+     "short": "Added recall",
      "desc": "Share of hypotheses newly added by experts that the model also adds (LLM judge).",
+     "llj": true
+    },
+    {
+     "key": "active_hypothesis_add_llm_judge_precision",
+     "name": "Added hypothesis precision",
+     "short": "Added precision",
+     "desc": "Share of hypotheses newly added by the model that experts also add (LLM judge).",
      "llj": true
     },
     {
      "key": "active_hypothesis_drop_rate",
      "name": "Ruled-out hypothesis recall",
-     "short": "Ruled-out",
+     "short": "Ruled-out recall",
      "desc": "Share of hypotheses removed by experts that the model also removes (string match).",
+     "llj": false
+    },
+    {
+     "key": "active_hypothesis_drop_precision",
+     "name": "Ruled-out hypothesis precision",
+     "short": "Ruled-out precision",
+     "desc": "Share of hypotheses removed by the model that experts also remove (string match).",
      "llj": false
     }
    ]
@@ -277,6 +305,11 @@ window.CLINTRACE_LEADERBOARD = {
     57.7,
     61.2
    ],
+   "reasoning_trace_precision": [
+    55.5,
+    53.7,
+    57.4
+   ],
    "reasoning_quality_recall": [
     20.0,
     18.6,
@@ -292,15 +325,30 @@ window.CLINTRACE_LEADERBOARD = {
     53.9,
     59.4
    ],
+   "action_judge_precision": [
+    22.1,
+    20.0,
+    24.3
+   ],
    "active_hypothesis_add_llm_judge_recall": [
     23.8,
     21.3,
     26.2
    ],
+   "active_hypothesis_add_llm_judge_precision": [
+    49.0,
+    45.6,
+    52.5
+   ],
    "active_hypothesis_drop_rate": [
     58.8,
     53.1,
     64.4
+   ],
+   "active_hypothesis_drop_precision": [
+    36.9,
+    32.6,
+    41.1
    ],
    "evidence_type_macro_f1": [
     66.5,
@@ -354,6 +402,11 @@ window.CLINTRACE_LEADERBOARD = {
     73.6,
     77.9
    ],
+   "reasoning_trace_precision": [
+    50.6,
+    48.7,
+    52.4
+   ],
    "reasoning_quality_recall": [
     33.1,
     31.3,
@@ -369,15 +422,30 @@ window.CLINTRACE_LEADERBOARD = {
     67.5,
     72.3
    ],
+   "action_judge_precision": [
+    20.7,
+    18.1,
+    22.3
+   ],
    "active_hypothesis_add_llm_judge_recall": [
     42.2,
     40.1,
     44.2
    ],
+   "active_hypothesis_add_llm_judge_precision": [
+    41.4,
+    39.5,
+    43.2
+   ],
    "active_hypothesis_drop_rate": [
     59.0,
     55.1,
     63.0
+   ],
+   "active_hypothesis_drop_precision": [
+    27.8,
+    24.7,
+    31.0
    ],
    "evidence_type_macro_f1": [
     66.3,
@@ -431,6 +499,11 @@ window.CLINTRACE_LEADERBOARD = {
     48.4,
     51.8
    ],
+   "reasoning_trace_precision": [
+    52.1,
+    50.3,
+    54.0
+   ],
    "reasoning_quality_recall": [
     15.7,
     14.6,
@@ -446,15 +519,30 @@ window.CLINTRACE_LEADERBOARD = {
     28.5,
     33.5
    ],
+   "action_judge_precision": [
+    25.9,
+    23.9,
+    27.9
+   ],
    "active_hypothesis_add_llm_judge_recall": [
     17.9,
     16.3,
     19.4
    ],
+   "active_hypothesis_add_llm_judge_precision": [
+    46.3,
+    43.5,
+    49.1
+   ],
    "active_hypothesis_drop_rate": [
     69.7,
     65.9,
     73.4
+   ],
+   "active_hypothesis_drop_precision": [
+    21.7,
+    19.0,
+    24.5
    ],
    "evidence_type_macro_f1": [
     65.3,
@@ -508,6 +596,11 @@ window.CLINTRACE_LEADERBOARD = {
     53.4,
     57.0
    ],
+   "reasoning_trace_precision": [
+    51.3,
+    49.4,
+    53.2
+   ],
    "reasoning_quality_recall": [
     18.6,
     17.4,
@@ -523,15 +616,30 @@ window.CLINTRACE_LEADERBOARD = {
     33.6,
     39.1
    ],
+   "action_judge_precision": [
+    19.1,
+    17.5,
+    20.8
+   ],
    "active_hypothesis_add_llm_judge_recall": [
     18.2,
     16.6,
     19.8
    ],
+   "active_hypothesis_add_llm_judge_precision": [
+    45.1,
+    42.1,
+    48.1
+   ],
    "active_hypothesis_drop_rate": [
     69.6,
     66.1,
     73.1
+   ],
+   "active_hypothesis_drop_precision": [
+    20.4,
+    17.9,
+    23.1
    ],
    "evidence_type_macro_f1": [
     60.5,
@@ -585,6 +693,11 @@ window.CLINTRACE_LEADERBOARD = {
     55.0,
     58.8
    ],
+   "reasoning_trace_precision": [
+    49.8,
+    48.0,
+    51.6
+   ],
    "reasoning_quality_recall": [
     20.1,
     18.7,
@@ -600,15 +713,30 @@ window.CLINTRACE_LEADERBOARD = {
     36.1,
     41.2
    ],
+   "action_judge_precision": [
+    19.0,
+    17.5,
+    20.6
+   ],
    "active_hypothesis_add_llm_judge_recall": [
     14.4,
     13.0,
     15.8
    ],
+   "active_hypothesis_add_llm_judge_precision": [
+    45.0,
+    42.2,
+    47.9
+   ],
    "active_hypothesis_drop_rate": [
     63.3,
     59.2,
     67.3
+   ],
+   "active_hypothesis_drop_precision": [
+    28.9,
+    25.8,
+    32.1
    ],
    "evidence_type_macro_f1": [
     59.4,
@@ -662,6 +790,11 @@ window.CLINTRACE_LEADERBOARD = {
     29.9,
     32.9
    ],
+   "reasoning_trace_precision": [
+    38.5,
+    36.6,
+    40.5
+   ],
    "reasoning_quality_recall": [
     4.0,
     3.3,
@@ -677,15 +810,30 @@ window.CLINTRACE_LEADERBOARD = {
     14.7,
     18.5
    ],
+   "action_judge_precision": [
+    7.7,
+    6.8,
+    8.6
+   ],
    "active_hypothesis_add_llm_judge_recall": [
     13.4,
     11.8,
     15.1
    ],
+   "active_hypothesis_add_llm_judge_precision": [
+    32.9,
+    30.1,
+    35.8
+   ],
    "active_hypothesis_drop_rate": [
     45.6,
     41.7,
     49.3
+   ],
+   "active_hypothesis_drop_precision": [
+    14.9,
+    13.0,
+    17.0
    ],
    "evidence_type_macro_f1": [
     19.4,
@@ -739,6 +887,11 @@ window.CLINTRACE_LEADERBOARD = {
     47.6,
     50.8
    ],
+   "reasoning_trace_precision": [
+    46.6,
+    44.8,
+    48.5
+   ],
    "reasoning_quality_recall": [
     11.6,
     10.6,
@@ -754,15 +907,30 @@ window.CLINTRACE_LEADERBOARD = {
     24.1,
     28.7
    ],
+   "action_judge_precision": [
+    20.0,
+    18.1,
+    22.1
+   ],
    "active_hypothesis_add_llm_judge_recall": [
     9.0,
     7.8,
     10.3
    ],
+   "active_hypothesis_add_llm_judge_precision": [
+    35.0,
+    32.1,
+    37.9
+   ],
    "active_hypothesis_drop_rate": [
     69.4,
     65.5,
     73.3
+   ],
+   "active_hypothesis_drop_precision": [
+    19.7,
+    17.2,
+    22.4
    ],
    "evidence_type_macro_f1": [
     59.1,
@@ -816,6 +984,11 @@ window.CLINTRACE_LEADERBOARD = {
     53.0,
     56.3
    ],
+   "reasoning_trace_precision": [
+    51.4,
+    49.5,
+    53.3
+   ],
    "reasoning_quality_recall": [
     18.6,
     17.2,
@@ -831,15 +1004,30 @@ window.CLINTRACE_LEADERBOARD = {
     34.4,
     39.7
    ],
+   "action_judge_precision": [
+    18.7,
+    17.2,
+    20.4
+   ],
    "active_hypothesis_add_llm_judge_recall": [
     13.3,
     11.9,
     14.7
    ],
+   "active_hypothesis_add_llm_judge_precision": [
+    43.2,
+    40.3,
+    46.1
+   ],
    "active_hypothesis_drop_rate": [
     64.9,
     61.0,
     68.8
+   ],
+   "active_hypothesis_drop_precision": [
+    24.9,
+    22.0,
+    28.0
    ],
    "evidence_type_macro_f1": [
     59.9,
@@ -893,6 +1081,11 @@ window.CLINTRACE_LEADERBOARD = {
     31.0,
     34.2
    ],
+   "reasoning_trace_precision": [
+    37.5,
+    35.5,
+    39.6
+   ],
    "reasoning_quality_recall": [
     5.2,
     4.5,
@@ -908,15 +1101,30 @@ window.CLINTRACE_LEADERBOARD = {
     10.0,
     13.9
    ],
+   "action_judge_precision": [
+    8.5,
+    7.1,
+    9.9
+   ],
    "active_hypothesis_add_llm_judge_recall": [
     10.6,
     9.2,
     12.1
    ],
+   "active_hypothesis_add_llm_judge_precision": [
+    31.9,
+    29.1,
+    34.9
+   ],
    "active_hypothesis_drop_rate": [
     33.3,
     29.3,
     37.3
+   ],
+   "active_hypothesis_drop_precision": [
+    21.0,
+    18.3,
+    23.7
    ],
    "evidence_type_macro_f1": [
     52.6,
@@ -970,6 +1178,11 @@ window.CLINTRACE_LEADERBOARD = {
     47.1,
     50.8
    ],
+   "reasoning_trace_precision": [
+    51.9,
+    49.7,
+    54.1
+   ],
    "reasoning_quality_recall": [
     13.2,
     12.1,
@@ -985,15 +1198,30 @@ window.CLINTRACE_LEADERBOARD = {
     30.0,
     35.3
    ],
+   "action_judge_precision": [
+    16.7,
+    15.2,
+    18.3
+   ],
    "active_hypothesis_add_llm_judge_recall": [
     19.9,
     18.3,
     21.6
    ],
+   "active_hypothesis_add_llm_judge_precision": [
+    36.3,
+    34.0,
+    38.7
+   ],
    "active_hypothesis_drop_rate": [
     68.5,
     65.0,
     71.9
+   ],
+   "active_hypothesis_drop_precision": [
+    17.1,
+    15.0,
+    19.3
    ],
    "evidence_type_macro_f1": [
     62.4,
@@ -1047,6 +1275,11 @@ window.CLINTRACE_LEADERBOARD = {
     40.9,
     44.5
    ],
+   "reasoning_trace_precision": [
+    43.1,
+    41.1,
+    45.1
+   ],
    "reasoning_quality_recall": [
     9.5,
     8.4,
@@ -1062,15 +1295,30 @@ window.CLINTRACE_LEADERBOARD = {
     9.2,
     12.9
    ],
+   "action_judge_precision": [
+    13.0,
+    11.0,
+    14.9
+   ],
    "active_hypothesis_add_llm_judge_recall": [
     11.8,
     10.2,
     13.4
    ],
+   "active_hypothesis_add_llm_judge_precision": [
+    25.0,
+    22.4,
+    27.6
+   ],
    "active_hypothesis_drop_rate": [
     27.9,
     23.9,
     32.0
+   ],
+   "active_hypothesis_drop_precision": [
+    20.5,
+    17.7,
+    22.3
    ],
    "evidence_type_macro_f1": [
     21.1,
