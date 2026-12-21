@@ -78,7 +78,7 @@
       <div class="stat"><div class="num">1,464</div><div class="lbl">VMR cases</div></div>
       <div class="stat"><div class="num">184</div><div class="lbl">protected cases (RLR)</div></div>
       <div class="stat"><div class="num">84,044</div><div class="lbl">expert reasoning steps</div></div>
-      <div class="stat"><div class="num">5</div><div class="lbl">tasks · 15 metrics</div></div>
+      <div class="stat"><div class="num">5</div><div class="lbl">tasks · 19 metrics</div></div>
       <div class="stat"><div class="num">11</div><div class="lbl">LLMs evaluated</div></div>
     </div>
   </div>
@@ -116,7 +116,7 @@
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Tasks</p>
-        <h2>Five tasks, fifteen metrics</h2>
+        <h2>Five tasks, nineteen metrics</h2>
         <p class="lede">Three longitudinal tasks follow the case as it unfolds; two pointwise tasks test local reasoning operations. <span class="muted">* LLM judge.</span></p>
       </div>
       <div class="card table-wrap">
@@ -125,13 +125,13 @@
           <tbody>
             <tr><td class="task-name">1 · Progressive diagnostic reasoning</td><td><span class="kind longitudinal">Longitudinal</span></td>
               <td class="task-io">Presentations through <i>t<sub>i</sub></i> → reasoning, top-5 differential, final diagnosis</td>
-              <td><span class="chip">Top-1 (ICD-10)</span><span class="chip llj">Top-1/3/5</span><span class="chip">Concept recall</span><span class="chip llj">Trace recall</span><span class="chip llj">Comprehensiveness</span></td></tr>
+              <td><span class="chip">Top-1 (ICD-10)</span><span class="chip llj">Top-1/3/5</span><span class="chip">Concept recall</span><span class="chip llj">Trace recall</span><span class="chip llj">Trace precision</span><span class="chip llj">Comprehensiveness</span></td></tr>
             <tr><td class="task-name">2 · Action planning</td><td><span class="kind longitudinal">Longitudinal</span></td>
               <td class="task-io">Presentations through <i>t<sub>i</sub></i> → next tests, monitoring, consults, management</td>
-              <td><span class="chip">Concept recall</span><span class="chip llj">Action recall</span></td></tr>
+              <td><span class="chip">Concept recall</span><span class="chip llj">Action recall</span><span class="chip llj">Action precision</span></td></tr>
             <tr><td class="task-name">3 · Hypothesis tracking</td><td><span class="kind longitudinal">Longitudinal</span></td>
               <td class="task-io">Prior differential + new findings at <i>t<sub>i+1</sub></i> → hypotheses added, kept, ruled out</td>
-              <td><span class="chip llj">Added recall</span><span class="chip">Ruled-out recall</span></td></tr>
+              <td><span class="chip llj">Added recall</span><span class="chip llj">Added precision</span><span class="chip">Ruled-out recall</span><span class="chip">Ruled-out precision</span></td></tr>
             <tr><td class="task-name">4 · Evidence &amp; reasoning typing</td><td><span class="kind pointwise">Pointwise</span></td>
               <td class="task-io">Evidence span / reasoning statement → type, reasoning attributes</td>
               <td><span class="chip">Evidence F1</span><span class="chip">Step F1</span><span class="chip">Attributes F1</span></td></tr>
@@ -201,7 +201,7 @@
           <p>Best top-5 diagnostic accuracy vs. reasoning comprehensiveness (Claude Opus 5).</p></div>
         <div class="card feature"><div class="num" style="font-size:30px;font-weight:700;letter-spacing:-.02em">≤ 42.2%</div>
           <p>Expert-added hypotheses recovered by any model as new evidence arrives.</p></div>
-        <div class="card feature"><div class="num" style="font-size:30px;font-weight:700;letter-spacing:-.02em">38.4</div>
+        <div class="card feature"><div class="num" style="font-size:30px;font-weight:700;letter-spacing:-.02em">34.9</div>
           <p>Best medical-specialized model overall (HuatuoGPT 3 8B), below the top general models.</p></div>
       </div>
     </div>
@@ -291,9 +291,9 @@
   </div>
 </footer>
 
-<script src="assets/data/leaderboard.js?v=5"></script>
+<script src="assets/data/leaderboard.js?v=8"></script>
 <script src="assets/js/main.js?v=7"></script>
-<script src="assets/js/leaderboard.js?v=5"></script>
+<script src="assets/js/leaderboard.js?v=8"></script>
 <!-- Default Statcounter code for ClinTRACE
 https://fairhealth.github.io/clintrace/ -->
 <script type="text/javascript">
