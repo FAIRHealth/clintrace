@@ -10,8 +10,8 @@
 
   // Derived scores ------------------------------------------------------------
   const allMetrics = DATA.tasks.flatMap((t) => t.metrics.map((m) => m.key));
-  const scoreModels = (results) => DATA.models.map((m) => {
-    const r = results[m.id];
+  const MODELS = DATA.models.map((m) => {
+    const r = DATA.results[m.id];
     const tasks = {};
     DATA.tasks.forEach((t) => { tasks[t.id] = mean(t.metrics.map((x) => r[x.key][0])); });
     return { ...m, r, tasks, overall: mean(allMetrics.map((k) => r[k][0])) };
@@ -21,7 +21,7 @@
   function columns(view) {
     if (view === "overall") {
       return [
-        { id: "overall", label: "Overall", title: "Unweighted mean of all 19 metrics", get: (m) => m.overall, bar: true },
+        { id: "overall", label: "Overall", title: "Unweighted mean of all 15 metrics", get: (m) => m.overall, bar: true },
         ...DATA.tasks.map((t, i) => ({ id: t.id, label: `T${i + 1}`, title: `${t.short}: ${t.name} (mean of ${t.metrics.length} metrics)`, get: (m) => m.tasks[t.id] })),
       ];
     }
@@ -30,7 +30,7 @@
       { id: "avg", label: "Task avg", title: `Mean of the ${task.metrics.length} ${task.short} metrics`, get: (m) => m.tasks[task.id], bar: true },
       ...task.metrics.map((x) => ({
         id: x.key, label: x.short + (x.llj ? "*" : ""), title: `${x.name}${x.llj ? " (LLM judge)" : ""}: ${x.desc}`,
-        get: (m) => m.r[x.key][0], spread: (m) => m.r[x.key].slice(1),
+        get: (m) => m.r[x.key][0], ci: (m) => [m.r[x.key][1], m.r[x.key][2]],
       })),
     ];
   }
@@ -63,11 +63,6 @@
   // Table ---------------------------------------------------------------------------
   function render(host, state) {
     const base = host.dataset.base || "";
-    const dataset = DATA.datasets[state.split];
-    const MODELS = scoreModels(dataset.results);
-    const vmr = state.split === "VMR";
-    const source = `<a href="paper/ClinTRACE.pdf#page=${dataset.page}">${state.split} · Table ${dataset.table}</a>`;
-    const uncertainty = vmr ? "Mean ± sample SD across three seeds" : "Mean [95% confidence interval]";
     const cols = columns(state.view);
     const sortCol = cols.find((c) => c.id === state.sort) || cols[0];
     let models = MODELS.filter((m) => state.types.has(m.type));
@@ -96,8 +91,7 @@
         if (c.bar) {
           return `<td class="num score overall${cls}"><div class="barcell" data-tip="${m.id}"><div class="bar" aria-hidden="true"><span style="width:${Math.max(0, Math.min(100, v))}%"></span></div><span class="v">${fmt(v)}</span></div></td>`;
         }
-        const bounds = c.spread?.(m).map(fmt);
-        const ci = bounds ? `<span class="ci">${vmr ? "± " + bounds[0] : "[" + bounds.join(", ") + "]"}</span>` : "";
+        const ci = c.ci ? `<span class="ci">${fmt(c.ci(m)[0])}–${fmt(c.ci(m)[1])}</span>` : "";
         return `<td class="num score${cls}"><span class="v">${fmt(v)}</span>${ci}</td>`;
       }).join("");
       const size = m.size ? ` · ${esc(m.size)}` : "";
@@ -130,20 +124,20 @@
     const notesEl = host.querySelector("[data-notes]");
     if (titleEl) {
       if (state.view === "overall") {
-        titleEl.innerHTML = `<h3>Overall</h3><span class="muted">${source} · Mean of 19 metrics</span>`;
+        titleEl.innerHTML = `<h3>Overall</h3><span class="muted">Mean of all 15 metrics · ${DATA.tasks.length} tasks</span>`;
       } else {
         const t = DATA.tasks.find((x) => x.id === state.view);
-        titleEl.innerHTML = `<h3>${esc(t.short)}: ${esc(t.name)}</h3><span class="muted">${source} · ${uncertainty} · ${t.kind === "longitudinal" ? "Longitudinal" : "Pointwise"} task · ${t.metrics.length} metric${t.metrics.length > 1 ? "s" : ""}</span>`;
+        titleEl.innerHTML = `<h3>${esc(t.short)}: ${esc(t.name)}</h3><span class="muted">${t.kind === "longitudinal" ? "Longitudinal" : "Pointwise"} task · ${t.metrics.length} metric${t.metrics.length > 1 ? "s" : ""}</span>`;
       }
     }
     if (notesEl) {
       if (state.view === "overall") {
         notesEl.innerHTML = `<dl>${DATA.tasks.map((t, i) => `<dt>T${i + 1}</dt><dd>${esc(t.name)} — mean of ${t.metrics.map((x) => esc(x.short) + (x.llj ? "*" : "")).join(", ")}</dd>`).join("")}</dl>
-          <p>Scores are percentages. Overall = unweighted mean of all 19 metric means. Task scores average each task’s metrics. Averages use the rounded percentages in the paper. * = LLM judge. Bold = best, shaded = second best among the models shown. Hover a bar for the per-task breakdown.</p>`;
+          <p>Scores are percentages. Overall = unweighted mean of the 15 reported metrics (as in the paper); task scores average that task's metrics. Bold = best, shaded = second best among the models shown. Hover a bar for the per-task breakdown.</p>`;
       } else {
         const t = DATA.tasks.find((x) => x.id === state.view);
         notesEl.innerHTML = `<dl>${t.metrics.map((x) => `<dt>${esc(x.short)}${x.llj ? "*" : ""}</dt><dd>${esc(x.desc)}</dd>`).join("")}</dl>
-          <p>Scores are percentages. ${uncertainty}. Task averages use the reported means. * = LLM judge (GPT-5.6 Luna). Bold = best, shaded = second best among the models shown.</p>`;
+          <p>Scores are percentages with 95% confidence intervals (case-level bootstrap) underneath. * = LLM judge (GPT-5.6 Luna). Bold = best, shaded = second best among the models shown.</p>`;
       }
     }
   }
@@ -151,22 +145,7 @@
   // Mount ---------------------------------------------------------------------------
   document.querySelectorAll("[data-leaderboard]").forEach((host) => {
     const limit = parseInt(host.dataset.limit || "0", 10) || 0;
-    const splits = host.closest("section").querySelectorAll("[data-split]");
-    const split = splits.length && new URLSearchParams(location.search).get("dataset") === "RLR" ? "RLR" : "VMR";
-    const state = { split, view: "overall", sort: "overall", asc: false, types: new Set(["proprietary", "open", "medical"]), limit };
-
-    function syncSplit() {
-      splits.forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.split === state.split)));
-    }
-    syncSplit();
-    splits.forEach(btn => btn.addEventListener("click", () => {
-      state.split = btn.dataset.split;
-      const url = new URL(location.href);
-      url.searchParams.set("dataset", state.split);
-      history.replaceState(null, "", url);
-      syncSplit();
-      render(host, state);
-    }));
+    const state = { view: "overall", sort: "overall", asc: false, types: new Set(["proprietary", "open", "medical"]), limit };
 
     const tabs = host.querySelector(".tabs[data-views]");
     if (tabs) {
@@ -192,7 +171,7 @@
         const next = list[(i + (ev.key === "ArrowRight" ? 1 : list.length - 1)) % list.length];
         next.focus(); select(next, true);
       });
-      const fromHash = [...tabs.querySelectorAll(".tab")].find(b => b.dataset.hash === location.hash.slice(1));
+      const fromHash = tabs.querySelector(`.tab[data-hash="${location.hash.slice(1)}"]`);
       if (fromHash) { select(fromHash, false); return wireFilters(); }
     }
     render(host, state);
