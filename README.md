@@ -1,3 +1,8 @@
+<div align="left">
+  <a href="https://arxiv.org/abs/2612.29148"><img src=https://img.shields.io/badge/arXiv-b5212f.svg?logo=arxiv alt="arXiv"></a>
+  <a href="https://fairhealth.github.io/clintrace/"><img src="https://img.shields.io/badge/Website-0078D4.svg?logo=googlechrome&logoColor=white" alt="Website"></a>
+</div>
+
 # ClinTRACE: Benchmarking Clinical Reasoning as Evidence Accumulates
 
 **Accepted at ICLR 2027** · [Paper (PDF)](paper/ClinTRACE.pdf) · [Project website](https://fairhealth.github.io/clintrace/) · [Interactive leaderboard](https://fairhealth.github.io/clintrace/leaderboard.html)
@@ -14,7 +19,7 @@ Zhiwen You<sup>1</sup> · Austin C. Rezigh, MD<sup>2</sup> · Zihui Yun<sup>3</s
 
 ## Benchmark
 
-ClinTRACE evaluates how language models revise their clinical reasoning as new evidence arrives. It compares model responses with physician reasoning recorded at each stage of a case. The leaderboard reports aggregate results for 11 models across five tasks and 19 metrics on the VMR test split (131 cases, Table 3) and protected RLR set (184 cases, Table 14).
+ClinTRACE evaluates how language models revise their clinical reasoning as new evidence arrives. It compares model responses with physician reasoning recorded at each stage of a case. The leaderboard reports aggregate results for 11 models across five tasks and 19 metrics.
 
 This repository hosts the paper and website. The underlying datasets and model rollouts are excluded.
 
