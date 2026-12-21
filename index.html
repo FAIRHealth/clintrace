@@ -235,26 +235,28 @@
           <tbody>
             <tr class="group"><td colspan="7">Static endpoint evaluation</td></tr>
             <tr><td>MedQA <span class="muted small">(Jin et al., 2021)</span></td><td class="num">12,723</td><td>USMLE</td><td>Complete</td><td>–</td><td>Dx</td><td>Open</td></tr>
-            <tr><td>DiagnosisArena <span class="muted small">(Zhu et al., 2025)</span></td><td class="num">1,113</td><td>Reports</td><td>Complete</td><td>Endpoint</td><td>Dx</td><td>Open</td></tr>
+            <tr><td>DiagnosisArena <span class="muted small">(Zhu et al., 2025)</span></td><td class="num">1,113</td><td>Case Reports</td><td>Complete</td><td>Endpoint</td><td>Dx</td><td>Open</td></tr>
             <tr class="group"><td colspan="7">Retrospective reasoning evaluation</td></tr>
             <tr><td>MedThink-Bench <span class="muted small">(Zhou et al., 2025)</span></td><td class="num">500</td><td>QA/exams</td><td>Complete</td><td>Post hoc</td><td>Dx/Rat</td><td>Open</td></tr>
-            <tr><td>DiReCT <span class="muted small">(Wang et al., 2024)</span></td><td class="num">511</td><td>MIMIC-IV</td><td>Complete</td><td>Post hoc tree</td><td>Dx/Ev</td><td>Gated</td></tr>
-            <tr><td>MedR-Bench <span class="muted small">(Qiu et al., 2025)</span></td><td class="num">1,453</td><td>Reports</td><td>Comp./Inter.</td><td>Post hoc report</td><td>Exam/Dx/Tx/Rat</td><td>Open</td></tr>
+            <tr><td>DiReCT <span class="muted small">(Wang et al., 2024)</span></td><td class="num">511</td><td>MIMIC-IV</td><td>Complete</td><td>Post hoc tree</td><td>Dx/Ei</td><td>Gated</td></tr>
+            <tr><td>MedCaseReasoning <span class="muted small">(Wu et al., 2025)</span></td><td class="num">14,489</td><td>Case Reports</td><td>Complete</td><td>Post hoc report</td><td>Dx/Rat</td><td>Open</td></tr>
+            <tr><td>MedR-Bench <span class="muted small">(Qiu et al., 2025)</span></td><td class="num">1,453</td><td>Case Reports</td><td>Comp./Inter.</td><td>Post hoc report</td><td>Ex/Dx/Tx/Dx</td><td>Open</td></tr>
             <tr class="group"><td colspan="7">Sequential or interactive evaluation</td></tr>
             <tr><td>MIMIC-IV-Ext CDM <span class="muted small">(Hager et al., 2024)</span></td><td class="num">2,400</td><td>MIMIC-IV</td><td>Interactive</td><td>Guidelines</td><td>Tests/Dx/Tx</td><td>Gated</td></tr>
-            <tr><td>MediQ <span class="muted small">(Li et al., 2024)</span></td><td class="num">1,412</td><td>QA/vignettes</td><td>Interactive</td><td>–</td><td>Questions/Dx</td><td>Open</td></tr>
-            <tr><td>SCT-Bench <span class="muted small">(McCoy et al., 2025)</span></td><td class="num">750</td><td>Vignettes</td><td>Single update</td><td>Elicited panel</td><td>Hyp</td><td>Mixed</td></tr>
-            <tr><td>ER-REASON <span class="muted small">(Molina et al., 2025)</span></td><td class="num">3,984</td><td>EHR</td><td>Staged</td><td>Post hoc subset</td><td>Hyp/Act/Dx</td><td>Gated</td></tr>
-            <tr><td>MedChain <span class="muted small">(Liu et al., 2025)</span></td><td class="num">12,163</td><td>Online</td><td>Sequential</td><td>Workflow only</td><td>Hx/Exam/Dx/Tx</td><td>Open</td></tr>
-            <tr><td>VivaBench <span class="muted small">(Chiu et al., 2025)</span></td><td class="num">1,762</td><td>QA/vignettes</td><td>Interactive</td><td>–</td><td>Hx/Test/Dx</td><td>Open</td></tr>
-            <tr><td>SDBench <span class="muted small">(Nori et al., 2025)</span></td><td class="num">304</td><td>NEJM CPC</td><td>Interactive</td><td>–</td><td>Questions/Dx/Cost</td><td>Limited</td></tr>
-            <tr><td>ClinDiag-Benchmark <span class="muted small">(Chen et al., 2026)</span></td><td class="num">4,421</td><td>Mixed</td><td>Interactive</td><td>–</td><td>Hx/Exam/Test/Dx</td><td>Mixed</td></tr>
+            <tr><td>MediQ <span class="muted small">(Li et al., 2024)</span></td><td class="num">1,412</td><td>QA/vignettes</td><td>Interactive</td><td>–</td><td>Que/Dx</td><td>Open</td></tr>
+            <tr><td>SCT-Bench <span class="muted small">(McCoy et al., 2025)</span></td><td class="num">750</td><td>Vignettes</td><td>Single update</td><td>Elicited panel</td><td>Hyp</td><td>Open/Gated</td></tr>
+            <tr><td>ER-REASON <span class="muted small">(Molina et al., 2025)</span></td><td class="num">3,984</td><td>EHR</td><td>Staged</td><td>Post hoc subset</td><td>Dis/Act/Dx</td><td>Gated</td></tr>
+            <tr><td>Dinc et al. <span class="muted small">(Dinc et al., 2025)</span></td><td class="num">164</td><td>CPSolvers/Custom</td><td>Stages</td><td>Endpoint</td><td>Dx</td><td>Open</td></tr>
+            <tr><td>MedChain <span class="muted small">(Liu et al., 2025)</span></td><td class="num">12,163</td><td>Online Platform</td><td>Sequential</td><td>Workflow only</td><td>His/Ex/Dx/Tx</td><td>Open</td></tr>
+            <tr><td>VivaBench <span class="muted small">(Chiu et al., 2025)</span></td><td class="num">1,762</td><td>QA/vignettes</td><td>Interactive</td><td>–</td><td>His/Test/Dx</td><td>Open</td></tr>
+            <tr><td>SDBench <span class="muted small">(Nori et al., 2025)</span></td><td class="num">304</td><td>NEJM CPC</td><td>Interactive</td><td>–</td><td>Que/Dx/Cost</td><td>Not released</td></tr>
+            <tr><td>ClinDiag-Benchmark <span class="muted small">(Chen et al., 2026)</span></td><td class="num">4,421</td><td>Mixed</td><td>Interactive</td><td>–</td><td>His/Ex/Test/Dx</td><td>Open/Gated</td></tr>
             <tr class="group"><td colspan="7">Ours</td></tr>
-            <tr class="ours"><td>ClinTRACE</td><td class="num">1,464 (+184)</td><td>CPSolvers</td><td>Stages</td><td>Live multi exp</td><td>Dx/Ev/Act/Hyp/Type</td><td>Restricted</td></tr>
+            <tr class="ours"><td>ClinTRACE</td><td class="num">1,464 (+184)</td><td>CPSolvers</td><td>Stages</td><td>Live multi exp</td><td>Dx/Rat/Act/Hyp/Type</td><td>O+P</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="muted small mt-16">Act, action planning · exp, expert · Dx, diagnosis · Ev, evidence interpretation · Hx, history · Hyp, hypothesis tracking · Rat, rationale · Tx, treatment · Type, statement typing. “+184” is the protected RLR evaluation set.</p>
+      <p class="muted small mt-16">Act, action planning · Comp./Inter., complete/interactive · Cost, diagnostic cost · CPC, clinicopathological conference · Dis, disposition · Dx, diagnosis · Ei, evidence interpretation · Ex, physical examination · exp, expert · His, history · Hyp, hypothesis tracking · Mixed, case reports and MIMIC-IV · O+P, open + proprietary · Que, questions · Rat, rationale · Test(s), diagnostic test(s) · Tx, treatment · Type, statement typing · USMLE, United States Medical Licensing Examination. “+184” denotes our proprietary RLR evaluation set.</p>
     </div>
   </section>
 
